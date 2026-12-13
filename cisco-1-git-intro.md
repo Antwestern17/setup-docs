@@ -73,7 +73,7 @@ A step-by-step reference for configuring basic security, management IP addressin
 
 ### 1. Enter Configuration Mode & Name the Switch
 * `enable` — Enters Privileged EXEC mode (`Switch#`).
-* `configure terminal` — Enters Global Configuration mode (`Switch(config)#`).
+* `configure terminal` — Enters Global Configuration mode (configure termina).
 * `hostname S1` — Sets the switch's name to `S1` (`S1(config)#`).
 * `no ip domain-lookup` — Prevents the switch from trying to translate mistyped commands as domain names.
 
@@ -90,8 +90,9 @@ A step-by-step reference for configuring basic security, management IP addressin
 * `exit` — Returns to Global Configuration mode (`S1(config)#`).
 
 ### 4. Set Privileged Password, Encryption & Login Banner
-* `enable secret class` — Sets an encrypted password (`class`) to enter Privileged EXEC mode.
-* `service password-encryption` — Encrypts all plain-text passwords in the configuration file.
+* `enable secret "class"` — Sets an encrypted password (`class`) to enter Privileged EXEC mode.
+* `service password-encr
+yption` — Encrypts all plain-text passwords in the configuration file.
 * `banner motd #Authorized Access Only#` — Sets a Message of the Day login banner.
 
 ### 5. Configure Management IP Address (SVI)
@@ -115,12 +116,12 @@ A step-by-step reference for configuring basic security, management IP addressin
 - IPv6 - ::1
 - Best way to start trouble shooting. Start close and work away.
 ### Configure router interface
-- Router (config)# interface type-and-number
+- Router (config)# interface gigabit address ex: 0/0/0
 - router(config)# description
 - router(config)#ip address ipv4 address subnet mask
 - router(config)#ipv6 address ipv6 address/prefix lenght
 - router(config)# no shutdown
-![My Screenshot](Images/Screenshot%202026-11-17%20180713.png)
+
 ### Verify interface configuration.
 #### commands
 - show ip interface brief
@@ -139,9 +140,30 @@ A step-by-step reference for configuring basic security, management IP addressin
 ### router config
 - tellnet connection
 - interface gigabitethernet 0/0/0
-- ip address 192.168.10.1 255.255.255.0
+- ip address  ex: 192.168.10.1 255.255.255.0
 - no shutdown
 - exit
+- vty line 0 4
+- enter: password examlepassword
+- login
+- exit
+
+- show routers arp table. R1#show ip arp
+- run : arp -a -to display arp table for windows 10/11.
+
+
+### ipv6
+- R1(config)# interface gigabitethernet 0/0/0
+- R1(config-if)# ipv6 address 2001:db8:acad:1::1/64
+- R1(config-if)# no shutdown
+- R1(config-if)# exit
+- R1(config)# interface gigabitethernet 0/0/1
+- R1(config-if)# ipv6 address 2001:db8:acad:2::1/64
+- R1(config-if)# no shutdown
+- R1(config-if)# exit
+- R1(config)# interface serial 0/1/0
+- R1(config-if)# ipv6 address 2001:db8:acad:3::1/64
+- R1(config-if)# no shutdown
 
 
 

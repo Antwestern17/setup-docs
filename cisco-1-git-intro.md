@@ -98,6 +98,7 @@ yption` — Encrypts all plain-text passwords in the configuration file.
 ### 5. Configure Management IP Address (SVI)
 * `interface vlan 1` — Enters the virtual management interface (`S1(config-if)#`).
 * `ip address 192.168.1.253 255.255.255.0` — Assigns the switch a management IP address and subnet mask.
+* `ip default-gateway 
 * `no shutdown` — Enables the virtual interface.
 * `end` — Exits directly back to Privileged EXEC mode (`S1#`).
 
